@@ -29,3 +29,74 @@
     font-family: var(--font-sans);
   }
 }
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+/* Lenis smooth scroll */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Moving metallic shine on highlighted words */
+.text-shine {
+  background: linear-gradient(
+    110deg,
+    #a8832f 20%,
+    #f3e2a6 40%,
+    #c9a24b 50%,
+    #f3e2a6 60%,
+    #a8832f 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .text-shine {
+    animation: none;
+  }
+}
+
+/* Blueprint grid for light cards */
+.bg-blueprint {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(29, 49, 102, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 49, 102, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Brushed-metal texture for dark panels */
+.bg-brushed {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      rgba(0, 0, 0, 0.05) 1px,
+      rgba(0, 0, 0, 0.05) 3px
+    ),
+    linear-gradient(135deg, #1d3166 0%, #0d1730 100%);
+}
